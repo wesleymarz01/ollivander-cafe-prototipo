@@ -31,7 +31,7 @@ a{color:inherit}
 button,input{font:inherit}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
-.eyebrow{font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin:0 0 12px}
+.eyebrow{font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin:0 0 12px}
 .section{padding:84px 0;position:relative}
 .section h2{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;margin:0 0 14px;color:var(--parchment)}
 .lead{color:var(--muted);max-width:640px;margin:0;font-size:1.08rem}
@@ -50,8 +50,8 @@ h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
 .nav-links a:hover{color:var(--gold2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;text-decoration:none;font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);transition:transform .25s,background .25s,color .25s,box-shadow .25s;cursor:pointer}
 .nav-links a.btn-gold{color:#241703}
-.btn-gold{background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,#a97f3d);color:#241703;box-shadow:0 8px 30px rgba(201,164,92,.28)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,164,92,.4)}
+.btn-gold{background:var(--gold);color:#241703;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
 .btn-ghost{background:rgba(7,21,16,.45);color:var(--parchment)}
 .btn-ghost:hover{background:rgba(201,164,92,.16);transform:translateY(-2px)}
 .btn-sm{min-height:44px;padding:9px 18px;font-size:.78rem}
@@ -62,7 +62,7 @@ h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
 @keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.6%)}}
 .hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(5,16,11,.62),rgba(5,16,11,.12) 34%,rgba(5,16,11,.34) 58%,var(--bg) 98%),radial-gradient(70% 55% at 50% 68%,transparent,rgba(5,16,11,.45))}
 #sparkles{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.fog{position:absolute;left:-30%;width:160%;height:34vh;bottom:-6vh;z-index:-1;pointer-events:none;filter:blur(28px);opacity:.55;
+.fog{position:absolute;left:-30%;width:160%;height:34vh;bottom:-6vh;z-index:-1;pointer-events:none;filter:blur(28px);opacity:.35;
   background:radial-gradient(38% 90% at 22% 60%,rgba(214,231,218,.34),transparent 70%),radial-gradient(34% 90% at 58% 40%,rgba(232,201,135,.22),transparent 70%),radial-gradient(30% 90% at 84% 62%,rgba(214,231,218,.28),transparent 70%);
   animation:fogdrift 26s ease-in-out infinite alternate;will-change:transform}
 .fog.f2{bottom:8vh;height:26vh;opacity:.32;animation-duration:38s;animation-direction:alternate-reverse}
@@ -70,13 +70,10 @@ h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
 .candle{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffd98a;box-shadow:0 0 18px 7px rgba(255,190,90,.55),0 0 46px 18px rgba(255,170,60,.22);animation:flicker 2.6s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes flicker{0%,100%{opacity:.95;transform:scale(1)}28%{opacity:.62;transform:scale(.86) translateX(1px)}52%{opacity:1;transform:scale(1.1)}76%{opacity:.72;transform:scale(.92) translateX(-1px)}}
 .hero-in{padding:150px 0 64px;width:min(1120px,calc(100% - 40px));margin-inline:auto}
-.status{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(7,21,16,.66);backdrop-filter:blur(6px);font-size:.94rem;color:var(--parchment)}
-.status .dot{width:9px;height:9px;border-radius:50%;background:#7ee2a0;box-shadow:0 0 12px #7ee2a0;animation:pulse 2.2s infinite}
-.status.closed .dot{background:#e2a07e;box-shadow:0 0 12px #e2a07e}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.status{margin:0;font-size:1rem;color:var(--parchment);letter-spacing:.02em;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.status .dot{display:none}
 .hero h1{font-size:clamp(3rem,11vw,6.4rem);line-height:.98;margin:22px 0 6px;color:var(--parchment);text-shadow:0 6px 44px rgba(0,0,0,.65)}
-.hero h1 .gold{background:linear-gradient(100deg,#a97f3d,var(--gold2) 38%,#fff3cf 50%,var(--gold2) 62%,#a97f3d);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
-@keyframes shimmer{to{background-position:-220% 0}}
+.hero h1 .gold{color:var(--gold2)}
 .hero .sub{font-family:"Cinzel",serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);font-size:clamp(.78rem,2.6vw,1rem);margin:0 0 18px}
 .hero p.intro{max-width:580px;color:#efe4c8;font-size:1.16rem;margin:0 0 30px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -86,8 +83,6 @@ h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
 /* experience */
 .exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .exp{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative;overflow:hidden}
-.exp::after{content:"✦";position:absolute;right:16px;top:12px;color:rgba(201,164,92,.4);animation:twinkle 3.4s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
 .exp .num{font-family:"Cinzel",serif;color:var(--gold);font-size:.85rem;letter-spacing:.28em}
 .exp h3{margin:12px 0 8px;font-size:1.22rem;color:var(--parchment);line-height:1.25}
 .exp p{margin:0;color:var(--muted);font-size:.99rem}
@@ -117,7 +112,7 @@ h1,h2,h3,.display{font-family:"Cinzel",Georgia,serif;letter-spacing:.02em}
 .tabs{display:flex;flex-wrap:wrap;gap:9px}
 .tab{min-height:46px;padding:10px 19px;border-radius:999px;border:1px solid rgba(201,164,92,.5);background:transparent;color:var(--muted);cursor:pointer;font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
 .tab:hover{color:var(--gold2);border-color:var(--gold)}
-.tab[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#241703;border-color:transparent;font-weight:700}
+.tab[aria-pressed="true"]{background:var(--gold);color:#241703;border-color:transparent;font-weight:700}
 .menu-list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:8px 48px}
 .item{padding:16px 4px;border-bottom:1px dashed rgba(201,164,92,.24)}
 .item-top{display:flex;align-items:baseline;gap:12px}
@@ -189,7 +184,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
   .card{padding:28px 22px}
   .bottombar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:rgba(7,24,17,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 16px 44px rgba(0,0,0,.5)}
   .bottombar a{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:12px;text-decoration:none;font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--parchment)}
-  .bottombar a.main{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#241703;font-weight:700}
+  .bottombar a.main{background:var(--gold);color:#241703;font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -230,7 +225,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
       <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Todos os dias, das 10h às 22h</span></p>
       <h1>Olli<span class="gold">vander</span></h1>
       <p class="sub">Bistrô &amp; Café · Caldas Novas</p>
-      <p class="intro">Um café com magia no Centro de Caldas Novas: acolhimento, sabor e cenários do mundo bruxo para você viver — e fotografar — do primeiro gole à última colherada.</p>
+      <p class="intro">Acolhimento, sabor e experiências que aquecem o coração. Um café com magia no Centro de Caldas Novas.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#cardapio">Ver o cardápio</a>
         <a class="btn btn-ghost" href="https://www.instagram.com/ollivandercafe/" target="_blank" rel="noopener">Reservar pelo Instagram</a>
@@ -248,31 +243,30 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">A experiência</p>
-        <h2>Não é só um café.<br>É um cenário.</h2>
-        <p class="lead">Cada canto da casa foi pensado para transportar você: escolha sua casa, atravesse a plataforma e brinde com a bebida mais famosa do mundo bruxo.</p>
-        <div class="orn" aria-hidden="true">✦</div>
+        <h2>Do caldeirão para a xícara</h2>
+        <p class="lead">Venha conhecer o salão, escolher a sua casa e brindar com a cerveja amanteigada.</p>
       </div>
       <div class="exp-grid">
         <article class="exp reveal">
           <span class="num">I</span>
           <h3>As bandeiras das casas</h3>
-          <p>Vermelho, verde, azul ou amarelo? Encontre a sua casa, vista as cores e registre o momento sob as bandeiras.</p>
+          <p>Vermelho, verde, azul ou amarelo? Encontre a sua casa e tire uma foto sob as bandeiras.</p>
           <div class="houses" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i><i class="y"></i></div>
         </article>
         <article class="exp reveal">
           <span class="num">II</span>
           <h3>Plataforma 9¾</h3>
-          <p>O ponto de partida de toda boa história. A foto clássica com o carrinho atravessando a parede — obrigatória na primeira visita.</p>
+          <p>A foto clássica com o carrinho atravessando a parede.</p>
         </article>
         <article class="exp reveal">
           <span class="num">III</span>
           <h3>Cerveja amanteigada</h3>
-          <p>A bebida mais querida de Hogwarts, com espresso, xarope da casa, limão, água com gás e chantilly. O brinde que todo fã procura.</p>
+          <p>A bebida mais querida de Hogwarts, com espresso, xarope da casa, limão, água com gás e chantilly.</p>
         </article>
         <article class="exp reveal">
           <span class="num">IV</span>
           <h3>Detalhes escondidos</h3>
-          <p>Do salão aos cantinhos mais inesperados da casa, há referências esperando para serem descobertas. Olhe com atenção…</p>
+          <p>Do salão aos cantinhos da casa, há referências escondidas. Olhe com atenção.</p>
         </article>
       </div>
     </div>
@@ -308,8 +302,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
       <div class="reveal">
         <p class="eyebrow">Cardápio</p>
         <h2>Poções, pratos &amp; doces</h2>
-        <p class="lead">Busque pelo nome ou navegue pelas categorias. Do café da manhã ao jantar, tem feitiço para todo apetite.</p>
-        <div class="orn" aria-hidden="true">✦</div>
+        <p class="lead">Busque pelo nome ou escolha uma categoria.</p>
       </div>
 
       <div class="menu-tools">
@@ -362,7 +355,6 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
         <p class="eyebrow">Sua visita</p>
         <h2>Como chegar</h2>
         <p class="lead">No Centro de Caldas Novas, aberto todos os dias — do café da manhã tardio ao jantar.</p>
-        <div class="orn" aria-hidden="true">✦</div>
       </div>
       <div class="visit">
         <article class="card">
@@ -420,10 +412,10 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
   } catch(e) { h = now.getHours() + now.getMinutes()/60; hoje = now.getDay(); }
   var statusEl = document.getElementById("status"), statusText = document.getElementById("status-text");
   if (h >= 10 && h < 22) {
-    statusText.textContent = "Aberto agora · fecha às 22h";
+    statusText.textContent = "Aberto até as 22h";
   } else {
     statusEl.classList.add("closed");
-    statusText.textContent = h < 10 ? "Abre hoje às 10h · todos os dias até 22h" : "Fechado agora · abre amanhã às 10h";
+    statusText.textContent = h < 10 ? "Abre hoje às 10h" : "Fechado agora · abre amanhã às 10h";
   }
 
   /* ---------- horários com dia atual ---------- */
@@ -575,7 +567,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
         '<div class="item-body"><div class="item-top"><h3>' + highlight(it.name,q) +
         '</h3><span class="dots" aria-hidden="true"></span><span class="price">' + it.price + '</span></div>' +
         (it.desc ? '<p>' + highlight(it.desc,q) + '</p>' : '') +
-        (it.badge ? '<span class="badge">✦ ' + esc(it.badge) + '</span>' : '') + '</div></article>';
+        (it.badge ? '<span class="badge">' + esc(it.badge) + '</span>' : '') + '</div></article>';
     }).join("");
     emptyEl.style.display = items.length ? "none" : "block";
   }
@@ -625,7 +617,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
         tw: .6 + Math.random()*1.6 };
     }
     resize();
-    var N = Math.min(80, Math.max(36, Math.round(W/16)));
+    var N = Math.min(36, Math.max(18, Math.round(W/30)));
     for (var i=0;i<N;i++) parts.push(spawn(true));
     window.addEventListener("resize", resize);
     if ("IntersectionObserver" in window) {
