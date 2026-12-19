@@ -145,11 +145,12 @@ mark{background:rgba(201,164,92,.4);color:inherit;border-radius:3px;padding:0 1p
 .card h3{font-size:1.55rem;margin:0 0 10px;color:var(--parchment)}
 .card p{color:var(--muted);margin:0 0 18px}
 .steps{display:grid;gap:0;margin:0 0 24px;padding:0;list-style:none}
-.steps li{display:flex;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(201,164,92,.24)}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed rgba(201,164,92,.24)}
+.steps li>div{flex:1;min-width:0}
 .steps li:last-child{border-bottom:0}
-.steps .n{font-family:"Cinzel",serif;color:var(--gold);font-size:.95rem;min-width:86px;white-space:nowrap}
-.steps b{color:var(--parchment);font-weight:600;display:block}
-.steps span{color:var(--muted);font-size:1.02rem}
+.steps .n{font-family:"Cinzel",serif;color:var(--gold2);font-size:1rem;white-space:nowrap;font-weight:400}
+.steps b{color:var(--parchment);font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.steps .d{color:var(--muted);font-size:1.02rem;display:block;margin-top:2px}
 
 /* visit */
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
@@ -334,11 +335,11 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
           <h3>Almoço completo, sem pressa</h3>
           <p>Pratos do dia a dia para o almoço, todos com acompanhamentos e a saladinha da casa.</p>
           <ol class="steps">
-            <li><span class="n">R$ 25,00</span><div><b>Barbecue do Chefe</b><span>Arroz, feijão, batata frita, farofinha, filé mignon suíno com molho barbecue e saladinha da casa.</span></div></li>
-            <li><span class="n">R$ 25,00</span><div><b>Franguinho Ollivander</b><span>Arroz, feijão, purê de batata, filé de frango ao molho de mostarda e mel e saladinha da casa.</span></div></li>
-            <li><span class="n">R$ 32,00</span><div><b>Nordestino</b><span>Arroz cremoso com carne desfiada, muçarela e banana-da-terra.</span></div></li>
-            <li><span class="n">R$ 32,50</span><div><b>Tilápia da Casa</b><span>Arroz com brócolis, purê de batata, tilápia grelhada e saladinha da casa.</span></div></li>
-            <li><span class="n">R$ 34,00</span><div><b>Caserinho</b><span>Arroz branco, feijão, batata frita, farofinha, contrafilé grelhado e saladinha da casa.</span></div></li>
+            <li><button type="button" class="thumb" data-img="exec-barbecue" data-name="Barbecue do Chefe" aria-label="Ampliar foto: Barbecue do Chefe"><img src="img/exec-barbecue.webp" alt="Prato Barbecue do Chefe com filé mignon suíno, arroz, batata frita e salada" loading="lazy" width="96" height="96"></button><div><b><span>Barbecue do Chefe</span><span class="n">R$ 25,00</span></b><span class="d">Arroz, feijão, batata frita, farofinha, filé mignon suíno com molho barbecue e saladinha da casa.</span></div></li>
+            <li><button type="button" class="thumb" data-img="exec-franguinho" data-name="Franguinho Ollivander" aria-label="Ampliar foto: Franguinho Ollivander"><img src="img/exec-franguinho.webp" alt="Prato Franguinho Ollivander com filé de frango, purê, arroz e salada" loading="lazy" width="96" height="96"></button><div><b><span>Franguinho Ollivander</span><span class="n">R$ 25,00</span></b><span class="d">Arroz, feijão, purê de batata, filé de frango ao molho de mostarda e mel e saladinha da casa.</span></div></li>
+            <li><button type="button" class="thumb" data-img="exec-nordestino" data-name="Nordestino" aria-label="Ampliar foto: Nordestino"><img src="img/exec-nordestino.webp" alt="Prato Nordestino com arroz cremoso, carne desfiada e banana-da-terra" loading="lazy" width="96" height="96"></button><div><b><span>Nordestino</span><span class="n">R$ 32,00</span></b><span class="d">Arroz cremoso com carne desfiada, muçarela e banana-da-terra.</span></div></li>
+            <li><button type="button" class="thumb" data-img="exec-tilapia" data-name="Tilápia da Casa" aria-label="Ampliar foto: Tilápia da Casa"><img src="img/exec-tilapia.webp" alt="Prato Tilápia da Casa com tilápia grelhada, limão, arroz e salada" loading="lazy" width="96" height="96"></button><div><b><span>Tilápia da Casa</span><span class="n">R$ 32,50</span></b><span class="d">Arroz com brócolis, purê de batata, tilápia grelhada e saladinha da casa.</span></div></li>
+            <li><button type="button" class="thumb" data-img="exec-caserinho" data-name="Caserinho" aria-label="Ampliar foto: Caserinho"><img src="img/exec-caserinho.webp" alt="Prato Caserinho com contrafilé grelhado, arroz, batata frita e salada" loading="lazy" width="96" height="96"></button><div><b><span>Caserinho</span><span class="n">R$ 34,00</span></b><span class="d">Arroz branco, feijão, batata frita, farofinha, contrafilé grelhado e saladinha da casa.</span></div></li>
           </ol>
         </article>
         <article class="card">
@@ -444,7 +445,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
     {id:"bistro", label:"Bistrô"},
     {id:"doces", label:"Doces & sobremesas"}
   ];
-  var PHOTOS = {"croissant": "Croissant folhado sobre prato verde", "tapioca": "Tapioca recheada com queijo e tomate sobre prato verde", "omelete": "Omelete dourada com manjericão sobre prato verde", "bolo": "Bolo de cenoura com cobertura de chocolate", "fondue": "Fondue de chocolate com morango, banana, marshmallow e brownie", "sanduiche": "Sanduíche com recheio desfiado e alface no pão ciabatta", "pizza": "Pizza de calabresa com cebola", "carbonara": "Espaguete à carbonara com bacon", "pocao-felicidade": "Poção da Felicidade: sobremesa em taça com ganache e granulê", "espresso": "Xícara de café espresso com grãos de café ao redor", "coado": "Café coado sendo servido em xícara verde", "cafe-gelado": "Café gelado com chantilly e calda de caramelo", "cerveja-amanteigada": "Caneca de cerveja amanteigada ao lado de uma coruja", "cervejas": "Garrafas de cerveja long neck no gelo", "sucos": "Sucos naturais coloridos com frutas"};
+  var PHOTOS = {"exec-barbecue":"Prato Barbecue do Chefe com filé mignon suíno, arroz, batata frita e salada","exec-franguinho":"Prato Franguinho Ollivander com filé de frango, purê, arroz e salada","exec-nordestino":"Prato Nordestino com arroz cremoso, carne desfiada e banana-da-terra","exec-tilapia":"Prato Tilápia da Casa com tilápia grelhada, limão, arroz e salada","exec-caserinho":"Prato Caserinho com contrafilé grelhado, arroz, batata frita e salada","croissant": "Croissant folhado sobre prato verde", "tapioca": "Tapioca recheada com queijo e tomate sobre prato verde", "omelete": "Omelete dourada com manjericão sobre prato verde", "bolo": "Bolo de cenoura com cobertura de chocolate", "fondue": "Fondue de chocolate com morango, banana, marshmallow e brownie", "sanduiche": "Sanduíche com recheio desfiado e alface no pão ciabatta", "pizza": "Pizza de calabresa com cebola", "carbonara": "Espaguete à carbonara com bacon", "pocao-felicidade": "Poção da Felicidade: sobremesa em taça com ganache e granulê", "espresso": "Xícara de café espresso com grãos de café ao redor", "coado": "Café coado sendo servido em xícara verde", "cafe-gelado": "Café gelado com chantilly e calda de caramelo", "cerveja-amanteigada": "Caneca de cerveja amanteigada ao lado de uma coruja", "cervejas": "Garrafas de cerveja long neck no gelo", "sucos": "Sucos naturais coloridos com frutas"};
   var MENU = [
     {"cat": "cafes", "name": "Café Coado na Mesa", "desc": "Café preparado à mesa, com intensidade média no sabor e aroma. Contém 40 ml.", "price": "R$ 10,50", "img": "coado"},
     {"cat": "cafes", "name": "Cappuccino do Harry Potter", "desc": "Café, leite vaporizado, chantilly, Jelly Beans e Nutella.", "price": "R$ 25,00", "badge": "Temático"},
@@ -586,7 +587,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:6px 2px;display:inline-
   var lb = document.getElementById("lb");
   if (lb && lb.showModal) {
     var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
-    listEl.addEventListener("click", function(e){
+    document.addEventListener("click", function(e){
       var b = e.target.closest(".thumb"); if (!b) return;
       lbImg.src = "img/" + b.dataset.img + ".webp"; lbImg.alt = PHOTOS[b.dataset.img] || "";
       lbCap.textContent = b.dataset.name; lb.showModal();
